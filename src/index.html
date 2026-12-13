@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Givvy</title>
+<meta name="description" content="Givvy tucks pictures, tunes and tiny games inside Solana memos.">
+<meta name="theme-color" content="{{themeColor}}">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="toprow">
+    <a class="brand" href="#board"><img src="assets/givvy-logo.png" alt="" width="28" height="28">Givvy</a>
+    <form class="search" role="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input name="q" autocomplete="off" spellcheck="false" aria-label="Token mint lookup" placeholder="Drop in a mint and peek behind it">
+    </form>
+    <a class="btn light" href="#studio">Open studio</a>
+    <button class="btn pri" type="button" disabled>Wallet soon</button>
+    <div class="social">{{social}}</div>
+  </div>
+  {{caSlot}}
+</header>
+
+<aside class="side">
+  <a class="brand" href="#board"><img src="assets/givvy-logo.png" alt="Givvy logo" width="28" height="28">Givvy</a>
+  <nav aria-label="Sections">
+    <a href="#board" data-v="board"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Board</a>
+    <a href="#studio" data-v="studio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>Studio</a>
+    <a href="#ranks" data-v="ranks"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Ranks</a>
+    <a href="#guide" data-v="guide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>Guide</a>
+  </nav>
+</aside>
+
+<main>
+  <form class="search search-m" role="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input name="q" autocomplete="off" spellcheck="false" aria-label="Token mint lookup" placeholder="Drop in a mint">
+  </form>
+
+  <section id="v-board" class="view on">
+    <div class="hero">
+      <div class="layer mesh" data-depth="0.4" aria-hidden="true"></div>
+      <div class="layer dots" data-depth="0.9" aria-hidden="true"></div>
+      <div class="herotext" data-reveal>
+        <h1>Tokens holding <em>little surprises</em></h1>
+        <p>Givvy tucks pictures, tunes and tiny games inside Solana memos, giving mints something worth opening. Studio tools remain under construction; live figures below already update.</p>
+        <div class="heroactions"><a class="btn pri" href="#studio">Peek at studio</a><a class="btn" href="#guide">Read how</a></div>
+      </div>
+      <div class="heromark" data-depth="1.6"><img src="assets/givvy-logo.png" alt="Givvy letter G mark" width="512" height="525"></div>
+    </div>
+
+    <div class="ticker" aria-label="Moving price strip"><div class="track" id="track"></div></div>
+
+    <div class="pagehead" data-reveal>
+      <div class="titlerow"><h2 class="ptitle">Market Board</h2><span class="status" id="st-market"><i></i><span>Connecting</span></span><span class="status" id="st-rpc"><i></i><span>Solana node</span></span></div>
+      <div class="seg pills" id="filters"><button type="button" data-f="all" class="on">Everyone</button><button type="button" data-f="up">Climbing</button><button type="button" data-f="down">Sliding</button></div>
+    </div>
+    <div class="panel" data-reveal>
+      <div class="mrow mhead"><span>#</span><span>Token</span><span>Price</span><span>24h</span><span>Volume</span><span>Liquidity</span></div>
+      <div id="rows"></div>
+      <div class="boardnote" id="boardnote" hidden></div>
+    </div>
+
+    <div class="tiles">
+      <article class="ccard spot" data-reveal><div class="cimg"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 16-6-6-9 11"/></svg><span class="ptype">Preview works</span></div><div class="cbody"><h3 class="cname">Pictures</h3><p class="cdesc">Squeeze artwork into chunky, memo-sized pixels.</p></div></article>
+      <article class="ccard spot" data-reveal><div class="cimg"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="ptype">Planned</span></div><div class="cbody"><h3 class="cname">Tunes</h3><p class="cdesc">Short loops and melodies stored beside tokens.</p></div></article>
+      <article class="ccard spot" data-reveal><div class="cimg"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v4M5 13h4M16 12h.01M19 14h.01"/></svg><span class="ptype">Planned</span></div><div class="cbody"><h3 class="cname">Tiny games</h3><p class="cdesc">Pocket arcade ideas, sandboxed per token.</p></div></article>
+    </div>
+  </section>
+
+  <section id="v-studio" class="view">
+    <div class="pagehead"><h1 class="ptitle">Studio</h1></div>
+    <div class="grid2">
+      <div class="panel" data-reveal>
+        <div class="ph">Token details</div>
+        <div class="pb">
+          <div class="row2"><label>Title<input maxlength="32"></label><label>Symbol<input maxlength="10"></label></div>
+          <label>Backstory<textarea rows="3"></textarea></label>
+          <div class="row3"><label>X page<input type="url" inputmode="url"></label><label>Telegram room<input type="url" inputmode="url"></label><label>Homepage<input type="url" inputmode="url"></label></div>
+        </div>
+      </div>
+      <div class="panel" data-reveal>
+        <div class="ph">Secret cargo</div>
+        <div class="pb">
+          <div class="seg"><button type="button" class="on">Picture</button><button type="button" disabled>Tune</button><button type="button" disabled>Game</button><button type="button" disabled>Rune</button></div>
+          <label>Pick artwork (never uploaded)<input id="art" type="file" accept="image/png,image/jpeg,image/gif,image/webp"></label>
+          <div class="previewwrap"><div class="sub">Pixel preview</div><div class="preview" id="preview">Nothing picked yet</div></div>
+          <div class="kv"><span>Pixel grid</span><b id="k-grid">—</b><span>Squeezed bytes</span><b id="k-size">—</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="launchbar"><button class="btn pri" type="button" disabled>Minting opens later</button><span class="hint">No wallet needed and nothing gets sent.</span></div>
+  </section>
+
+  <section id="v-token" class="view"></section>
+
+  <section id="v-ranks" class="view">
+    <div class="lbwrap">
+      <div>
+        <div class="lbhead"><h1>Ranks</h1><div class="lbtabs" id="ranktabs"><button type="button" data-k="change" class="on">Movers</button><button type="button" data-k="volume">Busiest</button><button type="button" data-k="liquidity">Deepest</button></div></div>
+        <div class="panel" data-reveal><div class="ph"><span id="ranktitle">Movers</span><span class="m">Boosted Solana picks</span></div><div id="rankrows"></div></div>
+      </div>
+      <aside class="lbside">
+        <div class="panel spot" data-reveal><div class="ph">Your corner</div><div class="pb hint">Wallet logins arrive later. Browsing needs none.</div></div>
+        <div class="panel spot" data-reveal><div class="ph">Sorting rules</div><div class="pb hint">DexScreener boost totals choose this Solana pool. Tabs merely reorder it.</div></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="v-guide" class="view">
+    <div class="docs">
+      <aside class="dtoc">
+        <a href="#d-idea">The idea</a><a href="#d-mint">Minting flow</a><a href="#d-cargo">Cargo kinds</a><a href="#d-space">Squeezing things</a><a href="#d-wrap">Memo wrapping</a><a href="#d-check">Checking claims</a><a href="#d-scenes">Scenes</a><a href="#d-arcade">Arcade</a><a href="#d-together">Playing together</a><a href="#d-scores">Scores</a><a href="#d-share">Sharing</a><a href="#d-rune">Runes</a><a href="#d-rewards">Rewards</a><a href="#d-asked">Asked often</a>
+      </aside>
+      <article class="dbody">
+        <h1>Givvy guide</h1>
+        <p class="lead">Plain notes covering what we plan, plus which pieces already work.</p>
+        <h2 id="d-idea">The idea</h2>
+        <p>Most memecoins stop at ticker plus artwork. Givvy wants every mint to have some little present inside: something curious holders can dig up and enjoy.</p>
+        <p>Today you get live figures, mint lookup and local picture preview. Minting tools remain closed.</p>
+        <h2 id="d-mint">Minting flow</h2>
+        <ol><li>Describe each token using Studio.</li><li>Choose some surprise, then watch pixels shrink.</li><li>Approve via wallet, once signing exists.</li></ol>
+        <h2 id="d-cargo">Cargo kinds</h2>
+        <div class="dtable">
+          <div><b>P</b><span>Picture</span><p>Handfuls of colours across compact square grids.</p></div>
+          <div><b>T</b><span>Tune</span><p>Brief sound loops or note sequences.</p></div>
+          <div><b>G</b><span>Game</span><p>Small browser toys that run sandboxed.</p></div>
+          <div><b>R</b><span>Rune</span><p>Named token ledgers written through memos.</p></div>
+        </div>
+        <h2 id="d-space">Squeezing things</h2>
+        <p>Room inside each transaction runs tight. Little surprises may ride along within one memo; bigger ones would need splitting across several, then stitching back together.</p>
+        <h2 id="d-wrap">Memo wrapping</h2>
+        <p>Wrapping recipes remain drafts. We will publish final versions here before anyone signs anything, letting outsiders write readers.</p>
+        <h2 id="d-check">Checking claims</h2>
+        <p>Trust nothing you cannot reread. Every surprise should be rebuildable using public ledger history, any ordinary node and some short script.</p>
+        <h2 id="d-scenes">Scenes</h2>
+        <p>Walkable block scenes sit further out, stored using compact level files.</p>
+        <h2 id="d-arcade">Arcade</h2>
+        <p>Bulkier community titles may get linked, writing merely links into memos.</p>
+        <h2 id="d-together">Playing together</h2>
+        <p>Shared rooms belong to our wish list, following solo play.</p>
+        <h2 id="d-scores">Scores</h2>
+        <p>Ranks currently sorts market figures. Player scoreboards would arrive alongside games.</p>
+        <h2 id="d-share">Sharing</h2>
+        <p>Each lookup has one web link, ready for any chat.</p>
+        <h2 id="d-rune">Runes</h2>
+        <p>Balances would come from memos replayed following ledger sequence.</p>
+        <h2 id="d-rewards">Rewards</h2>
+        <p>Builder payouts and holder payouts are both under consideration. Numbers are undecided, so none are promised.</p>
+        <h2 id="d-asked">Asked often</h2>
+        <details><summary>Can I mint today?</summary><p>Not yet. Studio buttons stay switched off until that works properly.</p></details>
+        <details><summary>Where do prices come from?</summary><p>DexScreener, refreshed roughly every sixty seconds while this tab stays visible. Givvy vouches for no listed token.</p></details>
+        <details><summary>Has Givvy released any contract?</summary><p>Our top bar stays our sole publishing spot. Whenever no address appears there, treat claimed addresses as fake.</p></details>
+      </article>
+    </div>
+  </section>
+</main>
+<script type="application/json" id="register">{{register}}</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+/* The only file allowed to hold colour literals.
+   Every value is a pixel read from an asset in brand/ or reference/; none is invented.
+   "logo-alpha" = brand/LOGO GIVVY PNG...png (RGBA, transparent pixels are pure black)
+   "logo-field" = brand/LOGO GIVVY PNG.png   (RGBA, fully opaque, dotted black field)
+   "cover"      = reference/SAMPUL GIVVY JPG.jpg.jpeg
+   "poster"     = reference/GIVVY 1.jpg.jpeg */
+:root {
+  --ink-0: #000000;      /* logo-field: dominant pixel, 74% */
+  --ink-1: #070707;      /* cover: dominant pixel, 83% */
+  --ink-2: #100600;      /* logo-field: warm dot-field cluster */
+  --ink-3: #101010;      /* logo-field: neutral cluster */
+  --paper: #fefefb;      /* logo-alpha: lightest opaque pixel */
+  --ash: #e2e1df;        /* cover: wordmark pixel */
+  --ember: #fee67f;      /* logo-alpha: upper gradient stop */
+  --gold: #feb608;       /* logo-alpha: arc top */
+  --orange: #ff8a02;     /* logo-alpha: lower left */
+  --accent: #ff6502;     /* logo-alpha: dot body */
+  --flame: #fe3d01;      /* logo-alpha: arc foot */
+  --deep: #f82c00;       /* logo-alpha: reddest opaque pixel */
+  --grid-dot: #d2876a;   /* logo-field: brightest halftone dot */
+  --solana: #28f0b1;     /* poster: Solana mark, green end */
+
+  --color-accent: var(--accent);
+  --bg: var(--ink-1);
+  --text: var(--paper);
+  --muted: color-mix(in srgb, var(--ash) 66%, var(--ink-1));
+  --soft: var(--ash);
+  --panel: color-mix(in srgb, var(--ink-2) 62%, transparent);
+  --line: color-mix(in srgb, var(--ember) 11%, transparent);
+  --line-2: color-mix(in srgb, var(--ember) 22%, transparent);
+  --up: var(--solana);
+  --down: var(--deep);
+  --grad: linear-gradient(165deg, var(--ember) 0%, var(--gold) 40%, var(--accent) 78%, var(--deep) 100%);
+}
